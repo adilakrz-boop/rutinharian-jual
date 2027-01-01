@@ -1,5 +1,5 @@
 // Service worker Daily Routine: terima notifikasi & simpan app untuk dibuka tanpa internet
-const CACHE = 'rutinjual-v1';
+const CACHE = 'rutinjual-v2';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);

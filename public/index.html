@@ -105,6 +105,12 @@ label.inl{display:flex;align-items:center;gap:8px;font-weight:600}
 @keyframes sp{to{transform:rotate(360deg)}}
 #modal{position:fixed;inset:0;z-index:50;background:#0007;display:flex;align-items:center;justify-content:center;padding:16px}
 #modal .sheet{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px;padding:18px}
+#alarm{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(30px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#e58aa5,#8e4a6b);color:#fff;text-align:center}
+#alarm.on{display:flex}#alarm .bell{font-size:84px;animation:ring 1s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-16deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(0)}}
+#alarm .clk{font-size:54px;font-weight:800;letter-spacing:1px;line-height:1}#alarm .lst{font-size:20px;font-weight:700;max-width:420px}#alarm .lst div{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+#alarm .tap{font-size:14px;opacity:.9}#alarm button{width:min(340px,86vw);padding:16px;border-radius:18px;border:0;font:inherit;font-size:18px;font-weight:800}
+#alarm .a1{background:#fff;color:#8e4a6b}#alarm .a2{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.6)}#alarm .a3{background:transparent;color:#fff;font-size:15px;padding:8px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;z-index:60;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:.25s}
 #toast.on{opacity:1}
 #gate{min-height:100vh;display:grid;place-items:center;padding:24px}
@@ -138,13 +144,13 @@ label.inl{display:flex;align-items:center;gap:8px;font-weight:600}
 </div>
 
 <div id="modal" class="hide"><div class="sheet" id="sheet"></div></div>
-<div id="toast"></div>
+<div id="alarm" role="alertdialog" aria-live="assertive"></div><div id="toast"></div>
 <input type="file" id="fPhoto" accept="image/*" multiple class="hide">
 <script>
 /* Pelekat asal Rutin Harian — dilukis dengan SVG (ciptaan sendiri, bebas dijual) */
 const RH_STICKERS=(()=>{
 const K='#4a3426',P='#f4a6bd',R='#e07a9b',PL='#8e3b5c',SG='#9dbba6',SD='#6f9a80',CR='#fff6ec',GD='#f5c76a',LV='#c9b6e4',SK='#a9cfe6',OR='#f7c48b',WH='#ffffff';
-const FONT="Noteworthy, 'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', cursive";
+const FONT="Noteworthy, 'Chalkboard SE', 'Comic Sans MS', 'Comic Relief', 'Segoe Print', cursive";
 const OUT=`<defs><filter id="o" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feOffset in="b" dx="0" dy="2.5" result="s"/><feFlood flood-color="#5a2a3a" flood-opacity=".22"/><feComposite in2="s" operator="in" result="sh"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
 const svg=(body,vb='-64 -64 128 128')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${OUT}<g filter="url(#o)">${body}</g></svg>`;
 const T=(lines,{y=0,size=17,fill=K,lh=1.12,w=800,rot=0}={})=>{const L=Array.isArray(lines)?lines:[lines];const y0=y-(L.length-1)*size*lh/2;
@@ -257,7 +263,7 @@ const mochi=[
 ['m-done',cat('happy','open','',`<g transform="translate(0,36)"><circle r="14" fill="${SG}" stroke="${K}" stroke-width="2"/><path d="M-6,0 L-1,5 L8,-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`)],
 ];
 const uri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-const sets=[{id:'semangat',name:'Semangat',items:semangat},{id:'motivasi',name:'Motivasi',items:motiv},{id:'harian',name:'Daily Routine',items:harian},{id:'ibadah',name:'Ibadah',items:ibadah},{id:'mochi',name:'Mochi',items:mochi}];
+const sets=[{id:'semangat',name:'Semangat',items:semangat},{id:'motivasi',name:'Motivasi',items:motiv},{id:'harian',name:'Harian',items:harian},{id:'ibadah',name:'Ibadah',items:ibadah},{id:'mochi',name:'Mochi',items:mochi}];
 const MAP={};for(const s of sets)for(const [id,sv] of s.items)MAP['v:'+id]=uri(sv);
 return{sets:sets.map(s=>({id:s.id,name:s.name,items:s.items.map(([id])=>'v:'+id)})),url:id=>MAP[id]||'',raw:sets};
 })();
@@ -305,7 +311,7 @@ const EN={
 'Solat':'Prayers','hari':'days','Awal waktu: {n} kali':'On time: {n} times','Tiada rutin dijadualkan.':'No routines scheduled.','Peta harian':'Daily map',
 'Warna = peratus solat & rutin siap pada hari itu: merah jambu cair 0%, merah jambu bawah 50%, hijau sage 50–99%, hijau pekat 100%.':'Colour = % of prayers & routines done that day: pale pink 0%, pink under 50%, sage 50–99%, deep green 100%.',
 'bulan ini':'this month','{n} hari berdiari dalam bulan ini.':'{n} diary days this month.','🖨️ Cetak / Simpan PDF':'🖨️ Print / Save PDF',
-'Bahasa':'Language','Font':'Font','Bunyi dalam app':'In-app sound','Zon waktu solat':'Prayer time zone','Nama':'Name','Data':'Data',
+'Bahasa':'Language','Font':'Font','Bunyi dalam app':'In-app sound','Sentuh skrin jika tiada bunyi':'Tap the screen if there is no sound','Tanda selesai':'Mark done','Tunda 5 minit':'Snooze 5 min','Senyapkan':'Silence','Ditanda selesai':'Marked done','Alarm ditunda 5 minit':'Alarm snoozed for 5 min','Alarm skrin penuh (bunyi berulang sehingga ditanda atau disenyapkan)':'Full-screen alarm (repeats until marked done or silenced)','Uji alarm':'Test alarm','Contoh alarm':'Sample alarm','Zon waktu solat':'Prayer time zone','Nama':'Name','Data':'Data',
 'Di iPhone, notifikasi hanya berfungsi bila app dibuka dari <b>Skrin Utama</b>. Dalam Safari: tekan <b>Kongsi</b> → <b>Tambah ke Skrin Utama</b>, kemudian buka app dari ikon itu.':'On iPhone, notifications only work when the app is opened from the <b>Home Screen</b>. In Safari: tap <b>Share</b> → <b>Add to Home Screen</b>, then open the app from that icon.',
 'Pelayar ini tidak menyokong notifikasi. Guna Safari (iPhone iOS 16.4+) atau Chrome.':'This browser doesn\'t support notifications. Use Safari (iPhone iOS 16.4+) or Chrome.',
 '✓ Aktif di peranti ini':'✓ On for this device','Belum aktif di peranti ini':'Not on for this device yet','Notifikasi solat, rutin, tugasan & peringatan akan berbunyi.':'Prayer, routine, task & reminder notifications will ring.','Tekan butang di bawah dan pilih Benarkan.':'Tap the button below and choose Allow.',
@@ -389,9 +395,9 @@ function blank(){return{v:1,updatedAt:0,name:'Daily Routine',lang:LANG,font:'nun
     {id:'i3',time:'11:00',title:'Minum 2 gelas air',cat:'Diri',mins:5,days:[0,1,2,3,4,5,6],notify:true},
     {id:'i4',time:'21:00',title:'Baca Al-Quran',cat:'Ibadah',mins:15,days:[0,1,2,3,4,5,6],notify:true},
     {id:'i5',time:'21:30',title:'Kemas rumah & dapur',cat:'Rumah',mins:30,days:[0,1,2,3,4,5,6],notify:false}],
-  sources:['UiTM','Sekolah anak','Kerja','Lain-lain'],tasks:[],targets:[],reminders:[],done:{},diary:{}}}
+  sources:['Kerja','Sekolah','Rumah','Lain-lain'],tasks:[],targets:[],reminders:[],done:{},diary:{}}}
 function norm(d){const b=blank();d=d&&typeof d==='object'?d:{};if(!Array.isArray(d.items))d.items=b.items;for(const k of['tasks','targets','reminders'])if(!Array.isArray(d[k]))d[k]=[];for(const k of['done','diary'])if(!d[k]||typeof d[k]!=='object')d[k]={};
-  if(!Array.isArray(d.sources)||!d.sources.length)d.sources=['UiTM','Sekolah anak','Kerja','Lain-lain'];if(!d.name||d.name==='Harian')d.name='Daily Routine';if(!d.zone)d.zone='SGR01';if(!d.lateMin)d.lateMin=30;if(d.solatNotify===undefined)d.solatNotify=true;if(!d.lang)d.lang=LANG;if(!d.font)d.font=localStorage.getItem('rh_font')||'nunito';return d}
+  if(!Array.isArray(d.sources)||!d.sources.length)d.sources=['Kerja','Sekolah','Rumah','Lain-lain'];if(!d.name||d.name==='Harian')d.name='Daily Routine';if(!d.zone)d.zone='SGR01';if(!d.lateMin)d.lateMin=30;if(d.solatNotify===undefined)d.solatNotify=true;if(!d.lang)d.lang=LANG;if(!d.font)d.font=localStorage.getItem('rh_font')||'nunito';return d}
 function adopt(){if(S.lang!==LANG){LANG=S.lang;try{localStorage.setItem('rh_lang',LANG)}catch(e){}}if(S.font!==localStorage.getItem('rh_font'))applyFont(S.font)}
 let S=null;
 const WA='60176892317',DKEY='rhj_data';
@@ -463,18 +469,42 @@ const SOUNDS=[['none','Tiada'],['chime','Chime'],['bell','Loceng'],['ding','Ding
 /* Semakan dalam app: main bunyi bila sampai masa (app dibuka) */
 function dueNow(){
   if(!S)return[];const day=today(),dn=S.done[day]||{},n=nowMin(),late=+S.lateMin||30,dow=new Date().getDay(),out=[],tm=getSol(day);
-  const win=x=>n>=x&&n<x+2;
+  const win=x=>n>=x&&n<x+5;
   if(tm&&S.solatNotify!==false)for(const[k,endK]of PRAY){if(!tm[k]||dn['solat:'+k])continue;const x=toMin(tm[k]),end=endK&&tm[endK]?toMin(tm[endK]):1440;
-    if(win(x))out.push(['s:'+k+':on',t('Masuk waktu {p}',{p:PN(k)})]);if(n>=x+late&&n<Math.min(x+late+2,end))out.push(['s:'+k+':late',t('{p} belum ditanda',{p:PN(k)})])}
+    if(win(x))out.push(['s:'+k+':on',t('Masuk waktu {p}',{p:PN(k)})]);if(n>=x+late&&n<Math.min(x+late+5,end))out.push(['s:'+k+':late',t('{p} belum ditanda',{p:PN(k)})])}
   for(const i of S.items){if(!i.time||i.notify===false||!(i.days||[]).includes(dow)||dn[i.id])continue;const x=toMin(i.time);
-    if(win(x))out.push(['r:'+i.id+':on',i.title]);if(n>=x+late&&n<x+late+2)out.push(['r:'+i.id+':late',t('Belum siap: {t}',{t:i.title})])}
+    if(win(x))out.push(['r:'+i.id+':on',i.title]);if(n>=x+late&&n<x+late+5)out.push(['r:'+i.id+':late',t('Belum siap: {t}',{t:i.title})])}
   for(const x of S.tasks)if(!x.done&&x.notify!==false&&x.due===day&&win(toMin(x.time||'09:00')))out.push(['t:'+x.id,t('Tugasan hari ini')+': '+x.title]);
   for(const x of S.reminders)if(x.date===day&&win(toMin(x.time||'09:00')))out.push(['m:'+x.id,x.title]);
   return out}
 function inAppCheck(){if(!S||document.visibilityState!=='visible')return;let p={};try{p=JSON.parse(localStorage.getItem('rh_played')||'{}')}catch(e){}
   const day=today();if(p.d!==day)p={d:day,k:{}};const list=dueNow().filter(([k])=>!p.k[k]);
-  if(list.length){list.forEach(([k])=>p.k[k]=1);try{localStorage.setItem('rh_played',JSON.stringify(p))}catch(e){}playSound();toast('🔔 '+list.map(x=>x[1]).join(' · '))}}
+  if(snoozeQ.length&&Date.now()>=snoozeAt){const dn=S.done[day]||{};list.push(...snoozeQ.filter(([k])=>{const a=k.split(':');if(a[0]==='s')return!dn['solat:'+a[1]];if(a[0]==='r')return!dn[a[1]];if(a[0]==='t'){const x=S.tasks.find(q=>q.id===a[1]);return x&&!x.done}return true}).filter(x=>!list.some(y=>y[0]===x[0])));snoozeQ=[]}
+  if(list.length){list.forEach(([k])=>p.k[k]=1);try{localStorage.setItem('rh_played',JSON.stringify(p))}catch(e){}
+    if(S.alarm!==false)startAlarm(list);else{playSound();toast('🔔 '+list.map(x=>x[1]).join(' · '))}}}
 setInterval(inAppCheck,20000);
+/* ---------- Alarm skrin penuh ---------- */
+let ALARM=[],alarmT=null,alarmStop=null,snoozeQ=[],snoozeAt=0;
+function alarmRing(){const k=SOUND==='none'?'bell':SOUND;playSound(k);try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}}
+function startAlarm(list){list.forEach(x=>{if(!ALARM.some(y=>y[0]===x[0]))ALARM.push(x)});drawAlarm();$('#alarm').classList.add('on');
+  if(!alarmT){alarmRing();alarmT=setInterval(alarmRing,SOUND==='custom'?6000:2600)}
+  clearTimeout(alarmStop);alarmStop=setTimeout(()=>stopAlarm(false),5*60000)}
+function drawAlarm(){const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const canDone=ALARM.some(([k])=>!k.startsWith('m:'));
+  $('#alarm').innerHTML=`<div class="bell">⏰</div><div class="clk">${hm}</div><div class="lst">${ALARM.map(x=>`<div>${esc(x[1])}</div>`).join('')}</div>
+  <div class="tap">${t('Sentuh skrin jika tiada bunyi')}</div>
+  ${canDone?`<button class="a1" data-al="done">✓ ${t('Tanda selesai')}</button>`:''}
+  <button class="${canDone?'a2':'a1'}" data-al="snooze">💤 ${t('Tunda 5 minit')}</button><button class="a3" data-al="stop">${t('Senyapkan')}</button>`}
+function stopAlarm(clear=true){clearInterval(alarmT);alarmT=null;clearTimeout(alarmStop);$('#alarm').classList.remove('on');try{customAudio&&customAudio.pause()}catch(e){}if(clear)ALARM=[]}
+function alarmDone(){const day=today(),o=S.done[day]=S.done[day]||{};
+  for(const[k]of ALARM){const a=k.split(':');
+    if(a[0]==='s'){o['solat:'+a[1]]=Date.now();closeNotifs('solat:'+a[1])}
+    else if(a[0]==='r'){o[a[1]]=Date.now();closeNotifs(a[1])}
+    else if(a[0]==='t'){const x=S.tasks.find(q=>q.id===a[1]);if(x){x.done=true;x.doneAt=Date.now();closeNotifs('t:'+x.id)}}}
+  if(!Object.keys(o).length)delete S.done[day];stopAlarm();save();toast(t('Ditanda selesai'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;const a=b.dataset.al;
+  if(a==='done')alarmDone();else if(a==='snooze'){snoozeQ=ALARM.slice();snoozeAt=Date.now()+5*60000;stopAlarm();toast(t('Alarm ditunda 5 minit'))}else stopAlarm()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'&&alarmT){clearInterval(alarmT);alarmT=null}else if(document.visibilityState==='visible'&&ALARM.length&&$('#alarm').classList.contains('on')&&!alarmT){alarmRing();alarmT=setInterval(alarmRing,SOUND==='custom'?6000:2600)}});
 
 /* ---------- Gambar ---------- */
 const PH={};
@@ -792,6 +822,7 @@ app.addEventListener('click',async e=>{
   else if(act==='srcmanage')srcManage();
   else if(act==='print')print();
   else if(act==='push')enablePush();
+  else if(act==='testalarm'){startAlarm([['m:uji',t('Contoh alarm')]])}
   else if(act==='testpush'){try{const r=await api('test',{method:'POST',body:JSON.stringify(lic())});toast(r.ok?t('Notifikasi ujian dihantar — tunggu sebentar'):(r.j.msg||t('Gagal')))}catch(x){}}
   else if(act==='zone'){const v=$('#zCode').value.trim().toUpperCase();if(/^[A-Z]{3}\d{2}$/.test(v)){S.zone=v;save();toast(t('Zon ditukar ke {z}',{z:v}))}else toast(t('Kod zon tidak sah'))}
   else if(act==='export'){if(!FULL())return;toast(t('Menyediakan backup…'));const ph={};for(const e of Object.values(S.diary))for(const id of e.photos||[]){const b=await idbGet('ph:'+id);if(b)ph[id]=await blobToData(b)}
@@ -824,6 +855,7 @@ app.addEventListener('input',e=>{const x=e.target;
 app.addEventListener('change',e=>{const x=e.target;
   if(x.id==='nm'){const v=x.value.trim();if(v){S.name=v;save()}}
   else if(x.id==='sSol'){S.solatNotify=x.checked;save(true)}
+  else if(x.id==='sAlarm'){S.alarm=x.checked;save(true)}
   else if(x.id==='sLate'){S.lateMin=+x.value;save(true)}
   else if(x.id==='sTitles'){S.showTitles=x.checked;save(true)}
   else if(x.id==='sZone'){S.zone=x.value;save();toast(t('Zon ditukar ke {z}',{z:x.value}))}
