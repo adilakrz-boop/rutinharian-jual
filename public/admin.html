@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Rutin Harian</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#fdf0f3;--card:#fff;--ink:#4a2636;--mut:#8c6b78;--line:#f4d9e1;--or:#d9668a;--tl:#7c9a86;--soft:#fbe4eb;--plum:#8e3b5c;--bad:#c0304f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}h1{color:var(--plum);font-size:34px}h2{font-size:22px;margin-bottom:10px}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 5px 0 var(--line);margin-bottom:18px}
+input,select,textarea{font:inherit;color:inherit;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+button{font:inherit;cursor:pointer}
+.pri{min-height:46px;border:0;border-radius:14px;background:var(--or);color:#fff;font-weight:800;padding:0 18px}
+.sm{min-height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:13.5px}
+.sm.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1}
+label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.sub{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:.5px}
+.b{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;background:var(--soft)}
+.b.ok{background:#e4eee7;color:#4f7a5e}.b.x{background:#fde2e2;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{background:var(--soft);border-radius:14px;padding:12px}.st b{display:block;font:800 28px "Baloo 2",sans-serif;color:var(--plum)}.st span{font-size:13px;color:var(--mut)}
+textarea{min-height:190px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}#toast.on{opacity:1}
+.hide{display:none!important}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Admin Rutin Harian</h1>
+<p class="sub">Jana dan urus kod akses pembeli. Jangan kongsi halaman atau kata laluan ini.</p>
+
+<div class="card" id="login"><h2>Log masuk</h2>
+<form id="lf" class="row"><label>Kata laluan admin<input type="password" id="ak" autocomplete="current-password" required></label><button class="pri">Masuk</button></form>
+<p id="lm" style="color:var(--bad);font-size:14px;margin:8px 0 0"></p></div>
+
+<div id="main" class="hide">
+<div class="stats card"><div class="st"><b id="sTot">0</b><span>Jumlah kod</span></div><div class="st"><b id="sUsed">0</b><span>Sudah diaktifkan</span></div><div class="st"><b id="sFree">0</b><span>Belum diguna</span></div><div class="st"><b id="sDev">0</b><span>Peranti aktif</span></div></div>
+
+<div class="card"><h2>Jana kod baru</h2>
+<div class="row"><label>Nota (nama / no. telefon pembeli)<input id="nNote" maxlength="80" placeholder="cth: Kak Ina 012-xxx"></label><label style="max-width:120px">Bilangan<input id="nQty" type="number" min="1" max="50" value="1"></label><button class="pri" id="mk">Jana kod</button></div>
+<div id="made" class="hide" style="margin-top:14px"><label>Mesej untuk pembeli (boleh ubah)<textarea id="msg"></textarea></label>
+<div class="row" style="margin-top:8px"><button class="pri" id="cp">Salin mesej</button><button class="sm" id="wa" style="flex:0 1 auto">Buka WhatsApp</button></div></div></div>
+
+<div class="card"><h2>Senarai kod</h2>
+<div class="row" style="margin-bottom:10px"><input id="q" placeholder="Cari kod atau nota"><select id="f" style="max-width:180px"><option value="all">Semua</option><option value="free">Belum diguna</option><option value="used">Sudah diaktifkan</option><option value="rev">Dibatalkan</option></select></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Kod</th><th>Nota</th><th>Peranti</th><th class="hm">Dicipta</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<button class="sm" id="out">Log keluar</button>
+</div>
+</div>
+<div id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let K=sessionStorage.getItem('rhj_admin')||'',CODES=[],MAX=3,LAST=[];
+const APP=location.origin;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+async function api(a,body){const r=await fetch('/api/admin/'+a,{method:body?'POST':'GET',headers:{'x-admin-key':K,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(r.status===401){sessionStorage.removeItem('rhj_admin');K='';show(false);$('#lm').textContent=j.msg||'Kata laluan salah';throw 0}if(!r.ok||!j.ok){toast(j.msg||'Gagal');throw 0}return j}
+function show(on){$('#login').classList.toggle('hide',on);$('#main').classList.toggle('hide',!on)}
+function draw(){const q=$('#q').value.trim().toLowerCase(),f=$('#f').value;
+  $('#sTot').textContent=CODES.length;$('#sUsed').textContent=CODES.filter(c=>c.devices>0).length;$('#sFree').textContent=CODES.filter(c=>!c.devices&&!c.revoked).length;$('#sDev').textContent=CODES.reduce((s,c)=>s+(c.revoked?0:c.devices),0);
+  const rows=CODES.filter(c=>(!q||c.code.toLowerCase().includes(q)||c.note.toLowerCase().includes(q))&&(f==='all'||(f==='free'&&!c.devices&&!c.revoked)||(f==='used'&&c.devices>0&&!c.revoked)||(f==='rev'&&c.revoked)));
+  $('#tb').innerHTML=rows.map(c=>`<tr><td><span class="code">${esc(c.code)}</span><br>${c.revoked?'<span class="b x">Dibatalkan</span>':c.devices?'<span class="b ok">Aktif</span>':'<span class="b">Belum guna</span>'}</td><td>${esc(c.note)||'<span class="sub">—</span>'}</td><td>${c.devices} / ${MAX}</td><td class="hm">${new Date(c.created).toLocaleDateString('ms-MY')}</td>
+  <td><div class="row" style="gap:4px"><button class="sm" data-copy="${esc(c.code)}">Salin</button><button class="sm" data-note="${esc(c.code)}">Nota</button><button class="sm" data-reset="${esc(c.code)}" title="Kosongkan senarai peranti">Reset peranti</button><button class="sm bad" data-rev="${esc(c.code)}" data-v="${c.revoked?0:1}">${c.revoked?'Pulihkan':'Batal'}</button><button class="sm bad" data-del="${esc(c.code)}">Padam</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="sub">Tiada kod.</td></tr>'}
+async function load(){const j=await api('codes');CODES=j.codes;MAX=j.max;draw()}
+function message(codes){return `Terima kasih kerana membeli Rutin Harian! 🌸
+
+Kod akses anda:
+${codes.join('\n')}
+
+Cara aktifkan:
+1. Buka ${APP} dalam Safari (iPhone) atau Chrome.
+2. Tekan Kongsi → Tambah ke Skrin Utama, kemudian buka app dari ikon.
+3. Tekan ⚙️ → Kod akses → masukkan kod → Aktifkan.
+4. Tekan Hidupkan notifikasi → Benarkan.
+
+Satu kod boleh digunakan di ${MAX} peranti. Data anda disimpan dalam telefon anda sahaja, jadi buat backup sekali-sekala (⚙️ → Muat turun backup).`}
+$('#lf').onsubmit=async e=>{e.preventDefault();K=$('#ak').value;$('#lm').textContent='';try{await load();sessionStorage.setItem('rhj_admin',K);show(true)}catch(x){}};
+$('#mk').onclick=async()=>{try{const j=await api('create',{qty:+$('#nQty').value||1,note:$('#nNote').value.trim()});LAST=j.made;$('#msg').value=message(j.made);$('#made').classList.remove('hide');$('#nNote').value='';await load();toast(j.made.length+' kod dijana')}catch(x){}};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#msg').value);toast('Mesej disalin')}catch(x){$('#msg').select();toast('Tekan Ctrl+C untuk salin')}};
+$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#msg').value),'_blank');
+$('#q').oninput=draw;$('#f').onchange=draw;
+$('#out').onclick=()=>{sessionStorage.removeItem('rhj_admin');K='';show(false)};
+$('#tb').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  try{if(d.copy){await navigator.clipboard.writeText(d.copy).catch(()=>{});toast('Kod disalin')}
+  else if(d.note){const c=CODES.find(x=>x.code===d.note);const v=prompt('Nota untuk '+d.note,c.note);if(v!==null){CODES=(await api('note',{code:d.note,note:v})).codes;draw()}}
+  else if(d.reset){if(confirm('Kosongkan senarai peranti untuk '+d.reset+'? Pembeli perlu aktifkan semula di peranti mereka.')){CODES=(await api('reset',{code:d.reset})).codes;draw();toast('Peranti direset')}}
+  else if(d.rev){if(confirm((d.v==='1'?'Batalkan':'Pulihkan')+' kod '+d.rev+'?')){CODES=(await api('revoke',{code:d.rev,revoked:d.v==='1'})).codes;draw()}}
+  else if(d.del){if(confirm('Padam terus kod '+d.del+'? Tindakan ini tidak boleh diundur.')){CODES=(await api('delete',{code:d.del})).codes;draw()}}}catch(x){}};
+if(K)load().then(()=>show(true)).catch(()=>{});
+}
+</script>
+</body>
+</html>
