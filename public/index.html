@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#e58aa5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rutin Harian">
+<meta name="apple-mobile-web-app-title" content="Daily Routine">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" href="/icon-192.png">
-<title>Rutin Harian</title>
-<meta name="description" content="Rutin Harian — jadual solat, rutin, tugasan, diari dan laporan bulanan. Data disimpan dalam telefon anda.">
+<title>Daily Routine</title>
+<meta name="description" content="Daily Routine — jadual solat, rutin, tugasan, diari dan laporan bulanan. Data disimpan dalam telefon anda.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link id="fontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 /* Dinaik taraf daripada Jadual Latihan Anak; tema ikut ikon: merah jambu lembut, plum, hijau sage; Baloo 2 + Nunito */
@@ -131,7 +131,7 @@ label.inl{display:flex;align-items:center;gap:8px;font-weight:600}
 <body>
 
 <div class="wrap" id="shell">
-<header><div><h1 id="ttl">Rutin Harian</h1><div class="sub" id="today"></div><div id="sync"></div></div><button class="gear" id="gear" aria-label="Tetapan">⚙️</button></header>
+<header><div><h1 id="ttl">Daily Routine</h1><div class="sub" id="today"></div><div id="sync"></div></div><button class="gear" id="gear" aria-label="Tetapan">⚙️</button></header>
 <div id="demo"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <main id="app"></main>
@@ -257,7 +257,7 @@ const mochi=[
 ['m-done',cat('happy','open','',`<g transform="translate(0,36)"><circle r="14" fill="${SG}" stroke="${K}" stroke-width="2"/><path d="M-6,0 L-1,5 L8,-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`)],
 ];
 const uri=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-const sets=[{id:'semangat',name:'Semangat',items:semangat},{id:'motivasi',name:'Motivasi',items:motiv},{id:'harian',name:'Harian',items:harian},{id:'ibadah',name:'Ibadah',items:ibadah},{id:'mochi',name:'Mochi',items:mochi}];
+const sets=[{id:'semangat',name:'Semangat',items:semangat},{id:'motivasi',name:'Motivasi',items:motiv},{id:'harian',name:'Daily Routine',items:harian},{id:'ibadah',name:'Ibadah',items:ibadah},{id:'mochi',name:'Mochi',items:mochi}];
 const MAP={};for(const s of sets)for(const [id,sv] of s.items)MAP['v:'+id]=uri(sv);
 return{sets:sets.map(s=>({id:s.id,name:s.name,items:s.items.map(([id])=>'v:'+id)})),url:id=>MAP[id]||'',raw:sets};
 })();
@@ -322,7 +322,7 @@ const EN={
 'Lalai':'Default','Bulat & lembut':'Round & soft','Moden':'Modern','Comel':'Cute','Klasik':'Classic','Tulisan tangan':'Handwriting','Contoh tulisan 123':'Sample text 123',
 'Pejabat':'Office','Rumah':'Home','Ibadah':'Worship','Diri':'Self','Keluarga':'Family','Belajar':'Study','Lain':'Other',
 'Masuk waktu {p}':'Time for {p}','{p} belum ditanda':'{p} not marked yet','Belum siap: {t}':'Not done: {t}','Tugasan hari ini':'Today\'s task',
-'Urus senarai':'Edit list','Urus senarai "Dari"':'Edit "From" list','Tukar nama terus dalam kotak. Tarikh penting yang sedia ada ikut dikemas kini.':'Rename directly in the box. Existing key dates update too.','cth: Tuisyen, Klinik, Masjid':'e.g. Tuition, Clinic, Mosque','Nama sudah ada':'Name already exists','Perlu sekurang-kurangnya satu':'At least one is needed','Padam "{t}" dari senarai? Tarikh penting sedia ada tidak dipadam.':'Remove "{t}" from the list? Existing key dates are kept.','Nama target':'Goal name','Jumlah setiap kali tekan +':'Amount added each tap','Storan telefon penuh. Buat backup dan padam gambar lama.':'Phone storage is full. Make a backup and delete old photos.','Kod akses tidak lagi sah di peranti ini.':'The access code is no longer valid on this device.','🔒 Disimpan dalam peranti ini':'🔒 Saved on this device','Gagal simpan gambar':'Could not save photo',
+'Urus senarai':'Edit list','Urus senarai "Dari"':'Edit "From" list','Tukar nama terus dalam kotak. Tarikh penting yang sedia ada ikut dikemas kini.':'Rename directly in the box. Existing key dates update too.','cth: Tuisyen, Klinik, Masjid':'e.g. Tuition, Clinic, Mosque','Nama sudah ada':'Name already exists','Perlu sekurang-kurangnya satu':'At least one is needed','Padam "{t}" dari senarai? Tarikh penting sedia ada tidak dipadam.':'Remove "{t}" from the list? Existing key dates are kept.','Nama app':'App name','Nama target':'Goal name','Jumlah setiap kali tekan +':'Amount added each tap','Storan telefon penuh. Buat backup dan padam gambar lama.':'Phone storage is full. Make a backup and delete old photos.','Kod akses tidak lagi sah di peranti ini.':'The access code is no longer valid on this device.','🔒 Disimpan dalam peranti ini':'🔒 Saved on this device','Gagal simpan gambar':'Could not save photo',
 'Kod akses':'Access code','Versi penuh aktif':'Full version active','Kod':'Code','{n} daripada {m} peranti':'{n} of {m} devices','Nyahaktif peranti ini':'Deactivate this device','Guna ini sebelum tukar telefon supaya tempat peranti dikosongkan.':'Use this before changing phones to free up a device slot.',
 'Anda sedang guna versi demo. Masukkan kod untuk buka notifikasi pintar dan backup.':'You are using the demo. Enter a code to unlock smart notifications and backup.','Aktifkan':'Activate','Belum ada kod?':'No code yet?','Beli RM10 melalui WhatsApp':'Buy for RM10 on WhatsApp','1 kod = 3 peranti':'1 code = 3 devices',
 'Notifikasi pintar (berbunyi pada waktu solat & rutin, berhenti bila ditanda) dibuka dengan kod akses.':'Smart notifications (ring at prayer & routine times, stop once marked) are unlocked with an access code.',
@@ -331,7 +331,7 @@ const EN={
 'Backup & pulih dibuka dengan kod akses.':'Backup & restore are unlocked with an access code.','Privasi':'Privacy',
 'Diari, gambar, tugasan dan laporan anda disimpan dalam peranti ini sahaja — tiada siapa boleh melihatnya, termasuk pembangun app. Untuk notifikasi, server hanya menerima masa rutin/solat dan status tanda hari ini (serta nama rutin jika anda pilih). Waktu solat dari JAKIM e-Solat.':'Your diary, photos, tasks and reports are stored on this device only — no one can see them, including the app developer. For notifications, the server only receives routine/prayer times and today\'s marks (plus routine names if you choose). Prayer times from JAKIM e-Solat.',
 'Notifikasi dibuka dengan kod akses.':'Notifications are unlocked with an access code.','Menyediakan backup…':'Preparing backup…','Masukkan kod yang betul':'Enter a valid code','Versi penuh diaktifkan 🎉':'Full version activated 🎉','Kod tidak sah':'Invalid code',
-'Nyahaktif kod di peranti ini? Data anda kekal, tetapi notifikasi & backup akan dikunci.':'Deactivate the code on this device? Your data stays, but notifications & backup will be locked.','Saya nak beli kod Rutin Harian RM10':'I would like to buy a Rutin Harian code (RM10)',
+'Nyahaktif kod di peranti ini? Data anda kekal, tetapi notifikasi & backup akan dikunci.':'Deactivate the code on this device? Your data stays, but notifications & backup will be locked.','Saya nak beli kod Daily Routine RM10':'I would like to buy a Daily Routine code (RM10)',
 'Versi demo':'Demo version','Notifikasi & backup dikunci':'Notifications & backup locked','Ada kod':'I have a code','Beli RM10':'Buy RM10','Untuk pengalaman terbaik, tekan <b>Kongsi</b> → <b>Tambah ke Skrin Utama</b> dan buka app dari ikon.':'For the best experience, tap <b>Share</b> → <b>Add to Home Screen</b> and open the app from the icon.',
 'Semangat':'Cheer','Motivasi':'Motivation','Harian':'Daily','Ibadah':'Worship','Mochi':'Mochi',
 'Impian':'Dreams','Produktif':'Productive','Positif':'Positive','Self care':'Self care','Planner':'Planner','Pencapaian':'Achievement','Good vibes':'Good vibes','Muslimah':'Muslimah'
@@ -382,7 +382,7 @@ function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clea
 function ring(p){const C=2*Math.PI*52;return `<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--or)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p} ${C}"/></svg><b>${Math.round(p*100)}%</b></div>`}
 
 /* ---------- Data ---------- */
-function blank(){return{v:1,updatedAt:0,name:'Harian',lang:LANG,font:'nunito',zone:'SGR01',lateMin:30,solatNotify:true,showTitles:false,
+function blank(){return{v:1,updatedAt:0,name:'Daily Routine',lang:LANG,font:'nunito',zone:'SGR01',lateMin:30,solatNotify:true,showTitles:false,
   items:[
     {id:'i1',time:'07:00',title:'Bersiap ke tempat kerja',cat:'Rumah',mins:30,days:[1,2,3,4,5],notify:true},
     {id:'i2',time:'08:45',title:'Semak emel & senarai kerja',cat:'Pejabat',mins:15,days:[1,2,3,4,5],notify:true},
@@ -391,7 +391,7 @@ function blank(){return{v:1,updatedAt:0,name:'Harian',lang:LANG,font:'nunito',zo
     {id:'i5',time:'21:30',title:'Kemas rumah & dapur',cat:'Rumah',mins:30,days:[0,1,2,3,4,5,6],notify:false}],
   sources:['UiTM','Sekolah anak','Kerja','Lain-lain'],tasks:[],targets:[],reminders:[],done:{},diary:{}}}
 function norm(d){const b=blank();d=d&&typeof d==='object'?d:{};if(!Array.isArray(d.items))d.items=b.items;for(const k of['tasks','targets','reminders'])if(!Array.isArray(d[k]))d[k]=[];for(const k of['done','diary'])if(!d[k]||typeof d[k]!=='object')d[k]={};
-  if(!Array.isArray(d.sources)||!d.sources.length)d.sources=['UiTM','Sekolah anak','Kerja','Lain-lain'];if(!d.name)d.name='Harian';if(!d.zone)d.zone='SGR01';if(!d.lateMin)d.lateMin=30;if(d.solatNotify===undefined)d.solatNotify=true;if(!d.lang)d.lang=LANG;if(!d.font)d.font=localStorage.getItem('rh_font')||'nunito';return d}
+  if(!Array.isArray(d.sources)||!d.sources.length)d.sources=['UiTM','Sekolah anak','Kerja','Lain-lain'];if(!d.name||d.name==='Harian')d.name='Daily Routine';if(!d.zone)d.zone='SGR01';if(!d.lateMin)d.lateMin=30;if(d.solatNotify===undefined)d.solatNotify=true;if(!d.lang)d.lang=LANG;if(!d.font)d.font=localStorage.getItem('rh_font')||'nunito';return d}
 function adopt(){if(S.lang!==LANG){LANG=S.lang;try{localStorage.setItem('rh_lang',LANG)}catch(e){}}if(S.font!==localStorage.getItem('rh_font'))applyFont(S.font)}
 let S=null;
 const WA='60176892317',DKEY='rhj_data';
@@ -663,7 +663,7 @@ function vTetapan(){
    <button class="sm warn" data-act="deact" style="margin-top:10px">${t('Nyahaktif peranti ini')}</button><p class="note" style="margin-top:6px">${t('Guna ini sebelum tukar telefon supaya tempat peranti dikosongkan.')}</p>`;
   else h+=`<p class="sub" style="margin:0 0 10px">${t('Anda sedang guna versi demo. Masukkan kod untuk buka notifikasi pintar dan backup.')}</p>
    <div class="acts" style="flex-wrap:nowrap"><input id="licCode" placeholder="RH27-XXXX-XXXX" autocapitalize="characters" autocomplete="off" style="flex:1;text-transform:uppercase"><button class="pri" data-act="activate" style="min-height:44px">${t('Aktifkan')}</button></div>
-   <p class="note">${t('Belum ada kod?')} <a href="https://wa.me/${WA}?text=${encodeURIComponent(t('Saya nak beli kod Rutin Harian RM10'))}" target="_blank" rel="noopener">${t('Beli RM10 melalui WhatsApp')}</a> (017-689 2317) · ${t('1 kod = 3 peranti')}</p>`;
+   <p class="note">${t('Belum ada kod?')} <a href="https://wa.me/${WA}?text=${encodeURIComponent(t('Saya nak beli kod Daily Routine RM10'))}" target="_blank" rel="noopener">${t('Beli RM10 melalui WhatsApp')}</a> (017-689 2317) · ${t('1 kod = 3 peranti')}</p>`;
   h+=`</div><div class="card"><h2>🌐 ${t('Bahasa')}</h2><div class="langs"><button data-lang="ms" aria-pressed="${LANG==='ms'}">Bahasa Melayu</button><button data-lang="en" aria-pressed="${LANG==='en'}">English</button></div></div>
   <div class="card"><h2>🔔 ${t('Notifikasi')}</h2>`;
   if(!FULL())h+=`<div class="lock">🔒 ${t('Notifikasi pintar (berbunyi pada waktu solat & rutin, berhenti bila ditanda) dibuka dengan kod akses.')}</div>`;
@@ -682,7 +682,7 @@ function vTetapan(){
   <div class="card"><h2>🔤 ${t('Font')}</h2><div class="fontopt">${FONTS.map(f=>`<button data-font="${f.id}" aria-pressed="${S.font===f.id}"><b style="font-family:${esc(f.h)},${esc(f.b)},sans-serif">${esc(f.n)}</b><span style="font-family:${esc(f.b)},sans-serif">${t(f.d)} · ${t('Contoh tulisan 123')}</span></button>`).join('')}</div></div>
   <div class="card"><h2>🕌 ${t('Zon waktu solat')}</h2><select id="sZone">${ZONES.map(([c,n])=>`<option value="${c}" ${S.zone===c?'selected':''}>${c} · ${esc(n)}</option>`).join('')}${ZONES.some(z=>z[0]===S.zone)?'':`<option selected>${esc(S.zone)}</option>`}</select>
   <div class="acts" style="margin-top:10px"><input id="zCode" placeholder="${t('Kod zon lain, cth PRK01')}" maxlength="5" style="flex:1;text-transform:uppercase"><button class="sm" data-act="zone">${t('Guna')}</button></div></div>
-  <div class="card"><h2>👤 ${t('Nama')}</h2><label>${t('Tajuk app: "Rutin ___"')}<input id="nm" value="${esc(S.name)}" maxlength="30"></label></div>
+  <div class="card"><h2>👤 ${t('Nama')}</h2><label>${t('Nama app')}<input id="nm" value="${esc(S.name)}" maxlength="30"></label></div>
   <div class="card"><h2>💾 ${t('Backup')}</h2><p class="sub" style="margin:0 0 10px">${t('Semua data (termasuk diari & gambar) disimpan dalam peranti ini sahaja. Buat backup sekali-sekala dan simpan fail itu di tempat selamat (Files, Google Drive atau WhatsApp kepada diri sendiri).')}</p>
   ${FULL()?`<div class="acts"><button class="sm" data-act="export">${t('Muat turun backup')}</button><button class="sm" data-act="import">${t('Pulihkan backup')}</button></div>`:`<div class="lock">🔒 ${t('Backup & pulih dibuka dengan kod akses.')}</div>`}</div>
   <div class="card"><h2>🛡️ ${t('Privasi')}</h2><p class="sub" style="margin:0">${t('Diari, gambar, tugasan dan laporan anda disimpan dalam peranti ini sahaja — tiada siapa boleh melihatnya, termasuk pembangun app. Untuk notifikasi, server hanya menerima masa rutin/solat dan status tanda hari ini (serta nama rutin jika anda pilih). Waktu solat dari JAKIM e-Solat.')}</p></div>`;
@@ -705,7 +705,7 @@ const TABS=[['hari','Hari Ini'],['jadual','Jadual'],['tugas','Tugas'],['diari','
 function render(){
   if(!S)return;
   document.documentElement.lang=LANG;
-  $('#ttl').textContent='Rutin '+S.name;
+  $('#ttl').textContent=S.name;
   $('#today').textContent=fmt(new Date());
   $('#demo').innerHTML=FULL()?'':`<div class="demo"><span class="sp"><b>${t('Versi demo')}</b> · ${t('Notifikasi & backup dikunci')}</span><button class="sm" data-act="gokod">${t('Ada kod')}</button><button class="pri" data-act="buy" style="min-height:40px;font-size:15px">${t('Beli RM10')}</button></div>`;
   $('#tabs').innerHTML=TABS.map(([v,l])=>`<button role="tab" data-v="${v}" aria-selected="${v===view}">${t(l)}</button>`).join('');
@@ -727,7 +727,7 @@ $('#modal').addEventListener('click',e=>{
   else if(d.spick){const x=dEntry();x.stickers=x.stickers||[];if(x.stickers.length>=12)return toast(t('Maksimum 12 pelekat sehari'));x.stickers.push(d.spick);x.updated=Date.now();save();b.style.outline='3px solid var(--or)';setTimeout(()=>b.style.outline='',400)}
 });
 $('#modal').addEventListener('change',e=>{const x=e.target;if(x.dataset.srcname!==undefined){srcRename(+x.dataset.srcname,x.value);srcManage()}});
-$('#demo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='buy')window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t('Saya nak beli kod Rutin Harian RM10')),'_blank');else{view='tetapan';render();scrollTo(0,0);setTimeout(()=>$('#licCode')&&$('#licCode').focus(),100)}});
+$('#demo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='buy')window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t('Saya nak beli kod Daily Routine RM10')),'_blank');else{view='tetapan';render();scrollTo(0,0);setTimeout(()=>$('#licCode')&&$('#licCode').focus(),100)}});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;editId=null;confirmId=null;render()});
 $('#gear').onclick=()=>{view='tetapan';render();scrollTo(0,0)};
 
@@ -795,14 +795,14 @@ app.addEventListener('click',async e=>{
   else if(act==='testpush'){try{const r=await api('test',{method:'POST',body:JSON.stringify(lic())});toast(r.ok?t('Notifikasi ujian dihantar — tunggu sebentar'):(r.j.msg||t('Gagal')))}catch(x){}}
   else if(act==='zone'){const v=$('#zCode').value.trim().toUpperCase();if(/^[A-Z]{3}\d{2}$/.test(v)){S.zone=v;save();toast(t('Zon ditukar ke {z}',{z:v}))}else toast(t('Kod zon tidak sah'))}
   else if(act==='export'){if(!FULL())return;toast(t('Menyediakan backup…'));const ph={};for(const e of Object.values(S.diary))for(const id of e.photos||[]){const b=await idbGet('ph:'+id);if(b)ph[id]=await blobToData(b)}
-    const name='rutin-harian-backup-'+td+'.json',file=new File([JSON.stringify({app:'rutin-harian',v:1,data:S,photos:ph})],name,{type:'application/json'});
+    const name='daily-routine-backup-'+td+'.json',file=new File([JSON.stringify({app:'rutin-harian',v:1,data:S,photos:ph})],name,{type:'application/json'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(x){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click()}}
   else if(act==='activate'){const code=($('#licCode').value||'').trim().toUpperCase();if(code.length<8)return toast(t('Masukkan kod yang betul'));
     try{const r=await api('activate',{method:'POST',body:JSON.stringify({code,device:DEV,name:(navigator.platform||'').slice(0,30)})});
       if(r.ok){LIC={code,used:r.j.used,max:r.j.max};localStorage.setItem('rhj_lic',JSON.stringify(LIC));toast(t('Versi penuh diaktifkan 🎉'));render()}else toast(r.j.msg||t('Kod tidak sah'))}catch(x){toast(t('Tiada sambungan internet.'))}}
   else if(act==='deact'){if(!confirm(t('Nyahaktif kod di peranti ini? Data anda kekal, tetapi notifikasi & backup akan dikunci.')))return;try{await api('deactivate',{method:'POST',body:JSON.stringify(lic())})}catch(x){}LIC=null;localStorage.removeItem('rhj_lic');PUSH_ON=false;render()}
   else if(act==='tipx'){localStorage.setItem('rhj_tip','1');render()}
-  else if(act==='buy')window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t('Saya nak beli kod Rutin Harian RM10')),'_blank');
+  else if(act==='buy')window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t('Saya nak beli kod Daily Routine RM10')),'_blank');
   else if(act==='gokod'){view='tetapan';render();scrollTo(0,0);setTimeout(()=>$('#licCode')&&$('#licCode').focus(),100)}
   else if(act==='import'){if(FULL())$('#fBackup').click()}
   else if(act==='logout'){if(confirm(t('Log keluar dari peranti ini?')))logout()}

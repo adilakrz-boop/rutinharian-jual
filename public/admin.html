@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Admin · Rutin Harian</title>
+<title>Admin · Daily Routine</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#fdf0f3;--card:#fff;--ink:#4a2636;--mut:#8c6b78;--line:#f4d9e1;--or:#d9668a;--tl:#7c9a86;--soft:#fbe4eb;--plum:#8e3b5c;--bad:#c0304f}
@@ -37,7 +37,7 @@ textarea{min-height:190px;font-size:14px}
 </head>
 <body>
 <div class="wrap">
-<h1>Admin Rutin Harian</h1>
+<h1>Admin Daily Routine</h1>
 <p class="sub">Jana dan urus kod akses pembeli. Jangan kongsi halaman atau kata laluan ini.</p>
 
 <div class="card" id="login"><h2>Log masuk</h2>
@@ -74,7 +74,7 @@ function draw(){const q=$('#q').value.trim().toLowerCase(),f=$('#f').value;
   $('#tb').innerHTML=rows.map(c=>`<tr><td><span class="code">${esc(c.code)}</span><br>${c.revoked?'<span class="b x">Dibatalkan</span>':c.devices?'<span class="b ok">Aktif</span>':'<span class="b">Belum guna</span>'}</td><td>${esc(c.note)||'<span class="sub">—</span>'}</td><td>${c.devices} / ${MAX}</td><td class="hm">${new Date(c.created).toLocaleDateString('ms-MY')}</td>
   <td><div class="row" style="gap:4px"><button class="sm" data-copy="${esc(c.code)}">Salin</button><button class="sm" data-note="${esc(c.code)}">Nota</button><button class="sm" data-reset="${esc(c.code)}" title="Kosongkan senarai peranti">Reset peranti</button><button class="sm bad" data-rev="${esc(c.code)}" data-v="${c.revoked?0:1}">${c.revoked?'Pulihkan':'Batal'}</button><button class="sm bad" data-del="${esc(c.code)}">Padam</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="sub">Tiada kod.</td></tr>'}
 async function load(){const j=await api('codes');CODES=j.codes;MAX=j.max;draw()}
-function message(codes){return `Terima kasih kerana membeli Rutin Harian! 🌸
+function message(codes){return `Terima kasih kerana membeli Daily Routine! 🌸
 
 Kod akses anda:
 ${codes.join('\n')}

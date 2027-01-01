@@ -70,7 +70,7 @@ export default async (req) => {
       const cur = await st.get(key, { type: "json" });
       if (!cur || !cur.sub) return json({ ok: false, msg: "Notifikasi belum dihidupkan di peranti ini." }, 400);
       const en = cur.sched && cur.sched.lang === "en";
-      const r = await sendTo(st, cur.sub, { title: "Rutin Harian", body: en ? "Notifications are working!" : "Notifikasi berfungsi!", tag: "ujian", url: "/" });
+      const r = await sendTo(st, cur.sub, { title: "Daily Routine", body: en ? "Notifications are working!" : "Notifikasi berfungsi!", tag: "ujian", url: "/" });
       if (r === "gone") { delete cur.sub; await st.setJSON(key, cur); }
       return json({ ok: r === "ok", msg: r === "ok" ? "" : "Notifikasi gagal dihantar. Hidupkan semula notifikasi." });
     }

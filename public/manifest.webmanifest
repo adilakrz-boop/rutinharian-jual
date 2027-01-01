@@ -1,6 +1,6 @@
 {
-  "name": "Rutin Harian",
-  "short_name": "Rutin Harian",
+  "name": "Daily Routine",
+  "short_name": "Daily Routine",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fdf0f3",

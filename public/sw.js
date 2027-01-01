@@ -1,4 +1,4 @@
-// Service worker Rutin Harian: terima notifikasi & simpan app untuk dibuka tanpa internet
+// Service worker Daily Routine: terima notifikasi & simpan app untuk dibuka tanpa internet
 const CACHE = 'rutinjual-v1';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/icon-192.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -13,8 +13,8 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   let d = {};
-  try { d = e.data.json(); } catch (x) { d = { title: 'Rutin Harian', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Rutin Harian', {
+  try { d = e.data.json(); } catch (x) { d = { title: 'Daily Routine', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Daily Routine', {
     body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag,
     icon: '/icon-192.png', badge: '/icon-192.png', data: { url: d.url || '/' }
   }));
